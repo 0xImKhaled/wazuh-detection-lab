@@ -1,0 +1,86 @@
+{
+  "name": "Wazuh Detection Lab - Coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "ATT&CK techniques detonated with Atomic Red Team on a Windows 11 endpoint and detected by Wazuh + Sysmon in a home SOC lab. Green = alert generated, Yellow = telemetry captured. Author: Khaled Alqahtani (github.com/0xImKhaled).",
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1136.001",
+      "tactic": "persistence",
+      "color": "#2ecc71",
+      "comment": "Create Local Account - ALERT (Wazuh rules 60109/60110, level 8)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "color": "#2ecc71",
+      "comment": "Registry Run Key - ALERT (custom rule 100102)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "color": "#2ecc71",
+      "comment": "Scheduled Task - ALERT (custom rule 100103)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "color": "#f1c40f",
+      "comment": "System Owner/User Discovery - telemetry + custom rule 100100",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "color": "#f1c40f",
+      "comment": "System Information Discovery - telemetry + custom rule 100100",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "color": "#f1c40f",
+      "comment": "System Network Configuration Discovery - telemetry + custom rule 100100",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.001",
+      "tactic": "defense-evasion",
+      "color": "#3498db",
+      "comment": "Clear Windows Event Logs - detection rule written (custom rule 100104)",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": ["#ffffff", "#2ecc71"],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    { "label": "Alert generated", "color": "#2ecc71" },
+    { "label": "Telemetry captured", "color": "#f1c40f" },
+    { "label": "Detection rule written", "color": "#3498db" }
+  ],
+  "metadata": [
+    { "name": "SIEM", "value": "Wazuh 4.14" },
+    { "name": "Endpoint", "value": "Windows 11 + Sysmon (SwiftOnSecurity config)" },
+    { "name": "Attack tooling", "value": "Atomic Red Team" }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#205b70",
+  "selectTechniquesAcrossTactics": true
+}
