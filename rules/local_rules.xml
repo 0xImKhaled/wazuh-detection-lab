@@ -42,7 +42,7 @@
   <!-- T1547.001 - autorun Run key written via reg add (Sysmon Event 1 / command line) -->
   <rule id="100102" level="10">
     <if_sid>61603</if_sid>
-    <field name="win.eventdata.commandLine" type="pcre2">(?i)\breg(\.exe)?"?\s+add\b.*\\CurrentVersion\\Run(Once)?\b</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)CurrentVersion\\Run</field>
     <description>Persistence: autorun Run key written - $(win.eventdata.commandLine)</description>
     <mitre>
       <id>T1547.001</id>
