@@ -26,16 +26,22 @@ ATT&CK-mapped alerts.
 
 ## Coverage so far
 
-Techniques detonated and detected across six ATT&CK tactics:
+**5 custom detection rules confirmed firing across 5 ATT&CK tactics**, plus the
+built-in detection for account creation — each verified against the manager's
+`alerts.json`, not just the dashboard:
 
-- **Execution** — T1059.001 (PowerShell)
-- **Persistence** — T1136.001 (create account), T1547.001 (registry run key), T1053.005 (scheduled task)
-- **Privilege Escalation** — T1548.002 (UAC bypass — blocked by Windows Defender)
-- **Defense Evasion** — T1112 (modify registry), T1070.001 (clear event logs)
-- **Credential Access** — T1003.002 (dump SAM/SYSTEM/SECURITY)
-- **Discovery** — T1033, T1082, T1016 (user / system / network recon)
+- **Discovery** — T1033 / T1082 / T1016 (native recon binaries) **+ a behavioural
+  correlation rule** that fires on a burst of discovery commands
+- **Persistence** — T1136.001 (create account, built-in) · T1053.005 (scheduled task)
+- **Defense Evasion** — T1070.001 (clear Windows event logs)
+- **Credential Access** — T1003.002 (dump SAM / SYSTEM / SECURITY)
 
-Full breakdown in the [detection catalog](docs/detection-catalog.md).
+Also exercised: **T1548.002** (UAC bypass — blocked by Windows Defender) and
+**T1547.001** (registry Run key — rule written, with an honest note on a telemetry
+gap I'm still investigating).
+
+Full breakdown — including the debugging write-up — in the
+[detection catalog](docs/detection-catalog.md).
 
 Drop [`mitre/navigator-layer.json`](mitre/navigator-layer.json) into the
 [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) to see the
@@ -50,10 +56,18 @@ rules in [`rules/local_rules.xml`](rules/local_rules.xml) — for example:
 
 - a rule that names the native **discovery** binaries (whoami, systeminfo, ipconfig…),
 - a **behavioural** rule that fires when several discovery commands run on one host inside two minutes (recon, not a one-off),
-- a **registry Run-key** persistence rule off Sysmon Event 13,
-- a **log-clearing** rule for `wevtutil cl` / `Clear-EventLog`.
+- a **log-clearing** rule for `wevtutil cl` / `Clear-EventLog`,
+- a **credential-access** rule for `reg save` of the SAM/SYSTEM/SECURITY hives.
 
-Each rule is tested with `wazuh-logtest` and carries its ATT&CK id.
+**The fix that made it all work:** on first deploy, none of the Sysmon-based rules
+fired. Sysmon was logging locally but the agent wasn't collecting the channel —
+its `ossec.conf` was missing the `Microsoft-Windows-Sysmon/Operational`
+`localfile` block. Adding it lit up five detections at once. A rule is only as good
+as the telemetry feeding it — so I now verify the data source reaches the SIEM
+before touching the rule. That same instinct is why one rule
+([T1547.001](docs/detection-catalog.md#open-item-t1547001-registry-run-keys-100102--telemetry-gap-under-investigation))
+is documented as "written but not firing" rather than quietly claimed: I confirmed
+against `alerts.json` that it never fired and wrote up why.
 
 ## What this shows
 
