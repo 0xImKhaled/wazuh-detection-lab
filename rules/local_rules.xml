@@ -39,11 +39,11 @@
   </rule>
 
   <!-- ===================== Persistence ===================== -->
-  <!-- T1547.001 - autorun Registry Run key written (Sysmon Event 13) -->
+  <!-- T1547.001 - autorun Run key written via reg add (Sysmon Event 1 / command line) -->
   <rule id="100102" level="10">
-    <if_sid>61614</if_sid>
-    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\(CurrentVersion\\Run|CurrentVersion\\RunOnce)\\</field>
-    <description>Persistence: autorun Run key modified - $(win.eventdata.targetObject)</description>
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)reg(\.exe)?\s+add.*\\CurrentVersion\\Run(Once)?\b</field>
+    <description>Persistence: autorun Run key written - $(win.eventdata.commandLine)</description>
     <mitre>
       <id>T1547.001</id>
     </mitre>
