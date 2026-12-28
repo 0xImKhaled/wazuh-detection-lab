@@ -63,6 +63,34 @@
       "color": "#3498db",
       "comment": "Clear Windows Event Logs - detection rule written (custom rule 100104)",
       "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "color": "#2ecc71",
+      "comment": "PowerShell - ALERT (Sysmon Event 1)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1112",
+      "tactic": "defense-evasion",
+      "color": "#2ecc71",
+      "comment": "Modify Registry - ALERT (Sysmon Event 13, rule 61614)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.002",
+      "tactic": "credential-access",
+      "color": "#2ecc71",
+      "comment": "Dump SAM/SYSTEM/SECURITY - ALERT (custom rule 100105, level 12)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.002",
+      "tactic": "privilege-escalation",
+      "color": "#e74c3c",
+      "comment": "UAC Bypass - blocked by Windows Defender (AV detection)",
+      "enabled": true
     }
   ],
   "gradient": {
@@ -73,7 +101,8 @@
   "legendItems": [
     { "label": "Alert generated", "color": "#2ecc71" },
     { "label": "Telemetry captured", "color": "#f1c40f" },
-    { "label": "Detection rule written", "color": "#3498db" }
+    { "label": "Detection rule written", "color": "#3498db" },
+    { "label": "Blocked by Windows Defender", "color": "#e74c3c" }
   ],
   "metadata": [
     { "name": "SIEM", "value": "Wazuh 4.14" },

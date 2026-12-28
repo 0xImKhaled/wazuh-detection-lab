@@ -13,6 +13,10 @@ endpoint, the telemetry source that captured it, and the Wazuh rule that fired.
 | 6 | **T1016** Network Config Discovery | Discovery | `T1016-1` (ipconfig / arp) | Sysmon Event 1 | `100100` (custom) | 5 | ✅ Alert |
 | 7 | *(behavioural)* Recon burst | Discovery | 4+ discovery cmds / 2 min | Correlation of Sysmon Event 1 | `100101` (custom) | 10 | ✅ Alert |
 | 8 | **T1070.001** Clear Windows Event Logs | Defense Evasion | manual (`wevtutil cl`) | Sysmon Event 1 / Security 1102 | `100104` (custom) | 12 | ✅ Rule written |
+| 9 | **T1059.001** PowerShell | Execution | `T1059.001-17` | Sysmon Event 1 / PowerShell logs | `61603` + custom | 5 | ✅ Alert |
+| 10 | **T1112** Modify Registry | Defense Evasion | `T1112-1` (reg add) | Sysmon Event 13 | `61614` (built-in) | 5 | ✅ Alert |
+| 11 | **T1003.002** Dump SAM | Credential Access | `T1003.002-1` (reg save SAM/SYSTEM/SECURITY) | Sysmon Event 1 | `100105` (custom) | 12 | ✅ Alert |
+| 12 | **T1548.002** UAC Bypass | Privilege Escalation | `T1548.002-1` | **Windows Defender** (AV block) | Defender detection | 12 | ✅ Blocked by AV |
 
 > The confirmed, built-in detection in this run is **T1136.001** (Wazuh rules
 > 60109/60110, verified in Threat Hunting). Entries 2-8 are covered by the
@@ -44,6 +48,31 @@ Mapped automatically to **Persistence** on the agent's MITRE ATT&CK view.
 persistence signal. In a real SOC this alert should trigger: confirm the
 account was expected, who created it, from which session, and whether it was
 added to a privileged group (event 4732).
+
+---
+
+## Walk-through: T1003.002 - Dump SAM (Credential Access)
+
+**Attack**
+```powershell
+Invoke-AtomicTest T1003.002 -TestNumbers 1
+# reg save of HKLM\SAM, HKLM\SYSTEM, HKLM\SECURITY
+```
+
+Exporting the SAM/SYSTEM/SECURITY hives lets an attacker extract local password
+hashes offline. Custom rule `100105` matches the `reg save`/`reg export` of those
+hives and raises a level-12 Credential Access alert.
+
+**Analyst takeaway** — legitimate admins almost never `reg save hklm\sam`. This is
+a high-fidelity signal: on a real host it warrants immediate investigation of the
+process parent, the user, and whether the dumped files were moved off the machine.
+
+## Note: T1548.002 (UAC Bypass) blocked by Windows Defender
+
+Running the UAC-bypass atomic triggered **Windows Defender**, which quarantined it
+as malware before it executed. That AV detection is itself a data point - defense
+in depth: even techniques the custom rules do not cover were stopped and logged by
+the endpoint's built-in protection, and Defender's detection is ingested by Wazuh.
 
 ---
 

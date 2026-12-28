@@ -62,6 +62,18 @@
     <group>persistence,</group>
   </rule>
 
+  <!-- ===================== Credential Access ===================== -->
+  <!-- T1003.002 - registry dump/export of SAM, SYSTEM or SECURITY hives -->
+  <rule id="100105" level="12">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)reg(\.exe)?\s+(save|export).*\b(hklm\\sam|hklm\\system|hklm\\security|sam|system|security)\b</field>
+    <description>Credential Access: registry hive dump (SAM/SYSTEM/SECURITY) - $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1003.002</id>
+    </mitre>
+    <group>credential_access,</group>
+  </rule>
+
   <!-- ===================== Defense Evasion ===================== -->
   <!-- T1070.001 - Windows event logs cleared -->
   <rule id="100104" level="12">

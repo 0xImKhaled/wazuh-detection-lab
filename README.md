@@ -26,11 +26,16 @@ ATT&CK-mapped alerts.
 
 ## Coverage so far
 
-Techniques detonated and detected across three tactics:
+Techniques detonated and detected across six ATT&CK tactics:
 
+- **Execution** — T1059.001 (PowerShell)
 - **Persistence** — T1136.001 (create account), T1547.001 (registry run key), T1053.005 (scheduled task)
+- **Privilege Escalation** — T1548.002 (UAC bypass — blocked by Windows Defender)
+- **Defense Evasion** — T1112 (modify registry), T1070.001 (clear event logs)
+- **Credential Access** — T1003.002 (dump SAM/SYSTEM/SECURITY)
 - **Discovery** — T1033, T1082, T1016 (user / system / network recon)
-- **Defense Evasion** — T1070.001 (clear event logs)
+
+Full breakdown in the [detection catalog](docs/detection-catalog.md).
 
 Drop [`mitre/navigator-layer.json`](mitre/navigator-layer.json) into the
 [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) to see the
