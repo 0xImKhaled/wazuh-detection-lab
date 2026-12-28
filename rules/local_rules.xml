@@ -42,7 +42,7 @@
   <!-- T1547.001 - autorun Run key written via reg add (Sysmon Event 1 / command line) -->
   <rule id="100102" level="10">
     <if_sid>61603</if_sid>
-    <field name="win.eventdata.commandLine" type="pcre2">(?i)reg(\.exe)?\s+add.*\\CurrentVersion\\Run(Once)?\b</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\breg(\.exe)?"?\s+add\b.*\\CurrentVersion\\Run(Once)?\b</field>
     <description>Persistence: autorun Run key written - $(win.eventdata.commandLine)</description>
     <mitre>
       <id>T1547.001</id>
@@ -78,7 +78,7 @@
   <!-- T1070.001 - Windows event logs cleared -->
   <rule id="100104" level="12">
     <if_sid>61603</if_sid>
-    <field name="win.eventdata.commandLine" type="pcre2">(?i)(wevtutil\s+(cl|clear-log)|Clear-EventLog|Remove-EventLog)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(\bwevtutil(\.exe)?"?\s+(cl|clear-log)\b|Clear-EventLog|Remove-EventLog)</field>
     <description>Defense Evasion: Windows event log cleared - $(win.eventdata.commandLine)</description>
     <mitre>
       <id>T1070.001</id>
