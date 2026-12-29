@@ -4,6 +4,10 @@ A self-contained SOC detection lab built on spare hardware: one always-on Linux
 box runs the SIEM, one isolated Windows VM is the monitored target that gets
 attacked.
 
+![Detection pipeline: Atomic Red Team on the endpoint, Sysmon telemetry, the Wazuh agent shipping events, the manager decoding and evaluating rules, and an ATT&CK-mapped alert](../screenshots/pipeline.png)
+
+The same flow in detail:
+
 ```mermaid
 flowchart LR
     subgraph ATT["Attacker (same console)"]

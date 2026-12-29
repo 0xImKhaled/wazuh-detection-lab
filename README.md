@@ -11,7 +11,7 @@ that turn raw telemetry into named alerts mapped to MITRE ATT&CK.
 - **Attacks:** Atomic Red Team
 - **Framework:** every detection mapped to MITRE ATT&CK
 
-![Custom detection rules firing in Wazuh: native discovery, a recon-burst correlation alert, and scheduled-task persistence, each mapped to MITRE ATT&CK](screenshots/dashboard-overview.png)
+![MITRE ATT&CK coverage map for the lab: techniques detected across Persistence, Privilege Escalation, Defense Evasion, Credential Access and Discovery](screenshots/attack-coverage.png)
 
 ## What's in here
 
@@ -39,7 +39,13 @@ I also ran T1548.002 (UAC bypass, which Windows Defender blocked) and T1547.001
 (registry Run key). The Run-key rule is written but isn't firing yet, and I left an
 honest note in the catalog about the telemetry gap I'm still chasing.
 
-![MITRE ATT&CK coverage map showing the techniques detected across Persistence, Privilege Escalation, Defense Evasion, Credential Access and Discovery](screenshots/attack-coverage.png)
+Here is the whole intrusion, start to finish, and where each step got caught:
+
+![Attack timeline: discovery, persistence, credential access and defense evasion all detected, and a UAC bypass blocked by Windows Defender](screenshots/attack-timeline.png)
+
+And the alerts themselves, firing in Wazuh's Threat Hunting view:
+
+![Custom detection rules firing in Wazuh, each with its rule id, level and MITRE mapping](screenshots/dashboard-overview.png)
 
 Full breakdown, including the debugging, is in the
 [detection catalog](docs/detection-catalog.md). The same coverage is in
