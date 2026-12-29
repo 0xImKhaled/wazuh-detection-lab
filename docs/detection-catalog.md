@@ -81,9 +81,25 @@ Exporting the SAM/SYSTEM/SECURITY hives lets an attacker extract local password
 hashes offline. Custom rule `100105` matches the `reg save`/`reg export` of those
 hives and raises a level-12 Credential Access alert.
 
+![Rule 100105 firing on reg save of the SAM/SYSTEM/SECURITY hives, level 12 Credential Access](../screenshots/t1003-sam-dump.png)
+
 **Analyst takeaway** — legitimate admins almost never `reg save hklm\sam`. This is
 a high-fidelity signal: on a real host it warrants immediate investigation of the
 process parent, the user, and whether the dumped files were moved off the machine.
+
+---
+
+## Walk-through: T1070.001 — Clear Windows Event Logs (Defense Evasion)
+
+Clearing event logs is a classic anti-forensics move to erase an intruder's tracks.
+Rule `100104` matches `wevtutil cl` / `Clear-EventLog` and raises a level-12 alert.
+The hardened regex catches it whether it runs directly or wrapped in `cmd /c`:
+
+![Rule 100104 firing twice on wevtutil cl, direct and cmd-wrapped, level 12 Defense Evasion](../screenshots/t1070-log-cleared.png)
+
+**Analyst takeaway** — a log-clear on a server is almost always either an admin
+doing maintenance (confirm it) or an attacker cleaning up. Either way it should
+never pass silently; pairing it with Windows event 1102 gives a second source.
 
 ---
 

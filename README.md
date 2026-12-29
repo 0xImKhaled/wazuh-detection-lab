@@ -12,7 +12,7 @@ ATT&CK-mapped alerts.
 - **Attacks:** Atomic Red Team
 - **Framework:** every detection mapped to MITRE ATT&CK
 
-![before/after placeholder](screenshots/dashboard-overview.png)
+![Custom detection rules firing in Wazuh: native discovery, a recon-burst correlation alert, and scheduled-task persistence, each mapped to MITRE ATT&CK](screenshots/dashboard-overview.png)
 
 ## What's in here
 
