@@ -10,7 +10,7 @@ flowchart LR
         ART["Atomic Red Team<br/>runs ATT&CK techniques"]
     end
 
-    subgraph VM["Windows 11 VM — target (NAT, isolated)"]
+    subgraph VM["Windows 11 VM (target, NAT, isolated)"]
         direction TB
         SYS["Sysmon<br/>(SwiftOnSecurity config)"]
         WIN["Windows Security / System logs"]
@@ -21,7 +21,7 @@ flowchart LR
         WIN --> AGENT
     end
 
-    subgraph SRV["Linux host — Wazuh 4.14 manager"]
+    subgraph SRV["Linux host, Wazuh 4.14 manager"]
         direction TB
         MGR["Wazuh manager<br/>decoders + rules"]
         IDX["Indexer (OpenSearch)"]
@@ -45,15 +45,16 @@ flowchart LR
 
 ## Design decisions
 
-- **Target is a throwaway VM on NAT.** It can reach the manager to ship logs,
-  but is isolated from the rest of the network. A clean `baseline-monitored`
-  snapshot is restored between tests, so every detonation starts identical.
-- **Sysmon over bare Windows logging.** Native logs miss most process and
-  registry activity; Sysmon + the SwiftOnSecurity config gives the process
-  lineage and command lines that detections depend on.
-- **Resource-aware manager.** The SIEM runs on a low-spec box, so the Wazuh
-  vulnerability-detection module was disabled to keep CPU free for log
-  ingestion.
+- The target is a throwaway VM on NAT. It can reach the manager to ship logs but
+  stays isolated from the rest of the network. I restore a clean
+  `baseline-monitored` snapshot between tests so every run starts from the same
+  state.
+- I went with Sysmon instead of relying on bare Windows logging. The native logs
+  miss most process and registry activity, and the SwiftOnSecurity config gives the
+  process lineage and command lines the detections actually need.
+- The manager runs on a low-spec box, so I disabled the Wazuh
+  vulnerability-detection module to keep CPU free for log ingestion. That box also
+  runs a DNS service, so it is already doing enough.
 
 ## Data flow
 

@@ -1,10 +1,11 @@
 # Screenshots
 
-Add these from your Wazuh dashboard (they make the repo land with a recruiter):
+Evidence from the lab, all taken in the Wazuh dashboard.
 
-- `dashboard-overview.png` — Overview: Agents Summary (Active 1) + Last 24h alerts
-- `t1136-account-created.png` — Threat Hunting → Events, search `T1136.001_CMD`, showing rules 60109/60110
-- `mitre-attack-coverage.png` — the agent's MITRE ATT&CK view (tactics/techniques detected)
-- `navigator-layer.png` — ATT&CK Navigator after importing `mitre/navigator-layer.json`
-
-Name them exactly as above so the links in `README.md` and the catalog resolve.
+- `dashboard-overview.png` : Threat Hunting events for the target, showing several
+  custom rules firing at once (discovery, the recon-burst correlation alert, and
+  scheduled-task persistence) with their levels and ATT&CK mapping.
+- `t1003-sam-dump.png` : rule 100105 firing on `reg save` of the SAM/SYSTEM/SECURITY
+  hives, level 12 Credential Access.
+- `t1070-log-cleared.png` : rule 100104 firing on `wevtutil cl`, caught both as a
+  direct call and wrapped in `cmd /c`, level 12 Defense Evasion.
