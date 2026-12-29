@@ -39,11 +39,12 @@ I also ran T1548.002 (UAC bypass, which Windows Defender blocked) and T1547.001
 (registry Run key). The Run-key rule is written but isn't firing yet, and I left an
 honest note in the catalog about the telemetry gap I'm still chasing.
 
+![MITRE ATT&CK coverage map showing the techniques detected across Persistence, Privilege Escalation, Defense Evasion, Credential Access and Discovery](screenshots/attack-coverage.png)
+
 Full breakdown, including the debugging, is in the
-[detection catalog](docs/detection-catalog.md). Drop
-[`mitre/navigator-layer.json`](mitre/navigator-layer.json) into the
-[ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) to see the heat
-map.
+[detection catalog](docs/detection-catalog.md). The same coverage is in
+[`mitre/navigator-layer.json`](mitre/navigator-layer.json) if you want to load it in
+the [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 
 ## The detection-engineering part
 
