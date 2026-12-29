@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "ATT&CK techniques detonated with Atomic Red Team on a Windows 11 endpoint and detected by Wazuh + Sysmon in a home SOC lab. Green = alert generated, Yellow = telemetry captured. Author: Khaled Alqahtani (github.com/0xImKhaled).",
+  "description": "ATT&CK techniques I ran with Atomic Red Team on a Windows 11 endpoint and detected with Wazuh + Sysmon in a home SOC lab. Green = alert confirmed in alerts.json, Blue = rule written but not firing yet (telemetry gap), Red = blocked by Windows Defender. Author: Khaled Alqahtani (github.com/0xImKhaled).",
   "sorting": 0,
   "layout": {
     "layout": "side",
@@ -19,77 +19,63 @@
       "techniqueID": "T1136.001",
       "tactic": "persistence",
       "color": "#2ecc71",
-      "comment": "Create Local Account - ALERT (Wazuh rules 60109/60110, level 8)",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1547.001",
-      "tactic": "persistence",
-      "color": "#2ecc71",
-      "comment": "Registry Run Key - ALERT (custom rule 100102)",
+      "comment": "Create Local Account - confirmed alert (Wazuh built-in rules 60109/60110, level 8)",
       "enabled": true
     },
     {
       "techniqueID": "T1053.005",
       "tactic": "persistence",
       "color": "#2ecc71",
-      "comment": "Scheduled Task - ALERT (custom rule 100103)",
+      "comment": "Scheduled Task - confirmed alert (custom rule 100103, level 8)",
       "enabled": true
     },
     {
       "techniqueID": "T1033",
       "tactic": "discovery",
-      "color": "#f1c40f",
-      "comment": "System Owner/User Discovery - telemetry + custom rule 100100",
+      "color": "#2ecc71",
+      "comment": "System Owner/User Discovery - confirmed alert (custom rule 100100)",
       "enabled": true
     },
     {
       "techniqueID": "T1082",
       "tactic": "discovery",
-      "color": "#f1c40f",
-      "comment": "System Information Discovery - telemetry + custom rule 100100",
+      "color": "#2ecc71",
+      "comment": "System Information Discovery - confirmed alert (custom rule 100100). A burst of discovery also triggers the correlation rule 100101 (level 10).",
       "enabled": true
     },
     {
       "techniqueID": "T1016",
       "tactic": "discovery",
-      "color": "#f1c40f",
-      "comment": "System Network Configuration Discovery - telemetry + custom rule 100100",
+      "color": "#2ecc71",
+      "comment": "System Network Configuration Discovery - confirmed alert (custom rule 100100)",
       "enabled": true
     },
     {
       "techniqueID": "T1070.001",
       "tactic": "defense-evasion",
-      "color": "#3498db",
-      "comment": "Clear Windows Event Logs - detection rule written (custom rule 100104)",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1059.001",
-      "tactic": "execution",
       "color": "#2ecc71",
-      "comment": "PowerShell - ALERT (Sysmon Event 1)",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1112",
-      "tactic": "defense-evasion",
-      "color": "#2ecc71",
-      "comment": "Modify Registry - ALERT (Sysmon Event 13, rule 61614)",
+      "comment": "Clear Windows Event Logs - confirmed alert (custom rule 100104, level 12)",
       "enabled": true
     },
     {
       "techniqueID": "T1003.002",
       "tactic": "credential-access",
       "color": "#2ecc71",
-      "comment": "Dump SAM/SYSTEM/SECURITY - ALERT (custom rule 100105, level 12)",
+      "comment": "Dump SAM/SYSTEM/SECURITY - confirmed alert (custom rule 100105, level 12)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "color": "#3498db",
+      "comment": "Registry Run Key - custom rule 100102 written but not firing yet (reg process events not reaching the manager in this setup; documented in the catalog).",
       "enabled": true
     },
     {
       "techniqueID": "T1548.002",
       "tactic": "privilege-escalation",
       "color": "#e74c3c",
-      "comment": "UAC Bypass - blocked by Windows Defender (AV detection)",
+      "comment": "UAC Bypass - blocked by Windows Defender before it ran (AV detection, ingested by Wazuh).",
       "enabled": true
     }
   ],
@@ -99,9 +85,8 @@
     "maxValue": 100
   },
   "legendItems": [
-    { "label": "Alert generated", "color": "#2ecc71" },
-    { "label": "Telemetry captured", "color": "#f1c40f" },
-    { "label": "Detection rule written", "color": "#3498db" },
+    { "label": "Alert confirmed", "color": "#2ecc71" },
+    { "label": "Rule written, not firing yet", "color": "#3498db" },
     { "label": "Blocked by Windows Defender", "color": "#e74c3c" }
   ],
   "metadata": [
